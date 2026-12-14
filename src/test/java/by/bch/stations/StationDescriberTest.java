@@ -24,4 +24,17 @@ class StationDescriberTest {
         assertEquals("Гомель-Сортировочный: сортировочная станция, формирование составов",
                 new StationDescriber().describe(station));
     }
+
+    @org.junit.jupiter.api.Test
+    void describesBorderStation() {
+        Station border = new Station("Одзиминичи", StationType.BORDER, 5);
+        StationDescriber describer = new StationDescriber();
+        
+        String actual = describer.describe(border);
+        
+        org.junit.jupiter.api.Assertions.assertEquals(
+            "Одзиминичи: пограничная станция, таможенный контроль", 
+            actual
+        );
+    }
 }
